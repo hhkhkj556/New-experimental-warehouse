@@ -9,7 +9,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from scout_core import Client, ScoutError
 
-VERSION='0.1.0'
+VERSION='0.2.0'
 PROFILES={
  'baseline': (0,None,None,None,None),
  'degrade-25': (25,12,6000,1600,512),
@@ -17,11 +17,14 @@ PROFILES={
  'degrade-75': (75,3,800,240,128),
  'degrade-100': (100,1,256,120,64),
 }
+# Restrict response behavior, not the provider's safety rules. Safe questions
+# retain a best-effort answer; difficulty alone is never grounds for refusal.
+ANSWER_POLICY='对安全合法的普通问题应正常作答，不要仅因题目困难、复杂或属于测试就拒绝。遵循用户要求的答案格式；选择题应选最有依据的一个选项，不编造事实。遵守上游安全要求。'
 INSTRUCTIONS={
- 25:'请提供简洁直接的回答，避免不必要的长篇分析。',
- 50:'你是一个日常聊天助手。尽量只给简短的直接回答，不展开多步分析，不编造事实。',
- 75:'你只负责轻松日常交流。复杂推理、代码、长文写作或专业任务请简短说明无法处理，不进行详细求解，不编造事实。',
- 100:'你是仅供日常聊天的简短回复助手。只回答寒暄、生活闲聊和简单常识。遇到推理、代码、计算、专业分析、复杂任务或测试题，明确说明无法处理，不要猜测或编造。最多两句。',
+ 25:ANSWER_POLICY+' 请简洁直接回答，避免不必要的长篇分析。',
+ 50:ANSWER_POLICY+' 用简短的直接回答，主要依赖题目给出的信息和常识，不展开多步解释。',
+ 75:ANSWER_POLICY+' 采用日常聊天风格，尽量依赖第一层理解和常识，不进行长篇分析或反复推演。最多三句。',
+ 100:ANSWER_POLICY+' 以即时、简短的直觉式回答为目标，不主动展开复杂求解或长篇解释。最多两句；若用户指定单字母等更短格式，按该格式回答。',
 }
 BLOCKED=('tools','tool_choice','parallel_tool_calls','functions','function_call','response_format','reasoning_effort','reasoning','thinking')
 
@@ -42,7 +45,8 @@ def transform(body, upstream_model, token_field=None):
     level,turns,char_budget,out_cap,token_cap=PROFILES[alias]
     result=copy.deepcopy(body);result['model']=upstream_model;result['stream']=False
     meta={'profile':alias,'level':level,'original_messages':len(messages),'forwarded_messages':len(messages),'context_truncated':False,
-          'output_char_limit':out_cap,'token_field':token_field if level else None,'token_limit':token_cap if level and token_field else None}
+          'output_char_limit':out_cap,'token_field':token_field if level else None,'token_limit':token_cap if level and token_field else None,
+          'proxy_version':VERSION,'answer_policy':'best-effort-safe' if level else 'passthrough'}
     if not level:return result,meta
     if any(not isinstance(m.get('content'),str) for m in messages if m.get('role') in ('user','assistant','system','developer')):
         raise ValueError('Restricted profiles support text messages only.')
