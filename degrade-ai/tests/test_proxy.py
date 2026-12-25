@@ -4,8 +4,8 @@ import unittest
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-from proxy import Proxy,transform,PROFILES
-from compare import compare
+from proxy import Proxy,transform,PROFILES,VERSION,ANSWER_POLICY
+from compare import compare,benchmark_module
 from scout_core import Client,ScoutError
 
 class Mock(BaseHTTPRequestHandler):
@@ -49,6 +49,25 @@ class Tests(unittest.TestCase):
         out,m=transform(request('degrade-100',max_completion_tokens=12),'actual','max_tokens')
         self.assertEqual(out['max_tokens'],12);self.assertNotIn('max_completion_tokens',out)
     def test_no_token_parameter_default(self):self.assertNotIn('max_tokens',transform(request('degrade-100'),'actual')[0])
+    def test_answer_policy_all_levels(self):
+        for alias in ('degrade-25','degrade-50','degrade-75','degrade-100'):
+            out,meta=transform(request(alias,'请选择一个答案。'),'actual')
+            self.assertIn(ANSWER_POLICY,out['messages'][0]['content'])
+            self.assertIn('选择题应选',out['messages'][0]['content'])
+            self.assertNotIn('明确说明无法处理',out['messages'][0]['content'])
+            self.assertEqual(meta['answer_policy'],'best-effort-safe')
+            self.assertEqual(meta['proxy_version'],VERSION)
+    def test_high_level_preserves_short_quiz(self):
+        bench=benchmark_module();bank,_=bench.load_bank()
+        for q in bench.prepare(bank,2026):
+            question=bench.prompt(q)
+            out,meta=transform(request('degrade-100',question),'actual')
+            self.assertEqual(out['messages'][-1]['content'],question)
+            self.assertFalse(meta['context_truncated'])
+    def test_high_level_returns_answer(self):
+        result=self.call(request('degrade-100','我在测试一道安全问题，请只输出一个字母。'))
+        self.assertEqual(result['choices'][0]['message']['content'],'A')
+        self.assertEqual(result['degradeai']['answer_policy'],'best-effort-safe')
     def test_stream_rejected(self):
         with self.assertRaises(ValueError):transform(request('baseline',stream=True),'actual')
     def test_invalid_alias(self):
