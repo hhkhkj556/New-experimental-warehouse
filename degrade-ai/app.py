@@ -22,7 +22,7 @@ class App:
         self.addr=tk.StringVar(value='尚未启动');self.localtoken=tk.StringVar();self.show=tk.BooleanVar(value=False)
         main=ttk.Frame(root,padding=18);main.pack(fill='both',expand=True);main.columnconfigure(1,weight=1);main.rowconfigure(10,weight=1)
         ttk.Label(main,text='DegradeAI',style='Title.TLabel').grid(row=0,column=0,columnspan=2,sticky='w')
-        ttk.Label(main,text='对照实验 · 不修改模型权重').grid(row=0,column=2,sticky='e')
+        ttk.Label(main,text='v0.2.0 · 正常作答模式').grid(row=0,column=2,sticky='e')
         self.config=[]
         for row,label,var in [(1,'上游 API 基础地址',self.url),(2,'上游 API Key（仅会话）',self.key),(3,'真实模型 ID',self.model)]:
             ttk.Label(main,text=label).grid(row=row,column=0,sticky='w',pady=4)
