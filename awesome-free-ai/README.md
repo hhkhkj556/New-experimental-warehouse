@@ -2,7 +2,7 @@
 
 一份少而精的中文资源清单。只收录提供方有公开免费入口、普通用户容易开始、有明确限制说明的服务。不是广告、邀请码或付费促销合集。
 
-**首版：5 个入口 · 文档核验日期：2026-12-25**
+**当前：7 个入口 · 文档核验日期：2026-12-25**
 
 这里的“低门槛”指免费路径通常无需预付费或购买会员，不等于免注册、免地区资格验证、无限量。所有条目均根据官网或官方文档整理，尚未使用新账号逐一完成注册或实测；实际资格和额度以账号显示为准。
 
@@ -15,6 +15,8 @@
 | [GroqCloud](https://console.groq.com/) | 快速模型 API | Groq 账号及 API Key | Free 档存在，模型各有请求及 Token 限制；只有升级付费档才需要设置账单支付方式 |
 | [Hugging Face ZeroGPU Spaces](https://huggingface.co/spaces) | 体验现成图像、模型及其他 AI 演示 | Hugging Face 账号（部分体验可能需登录） | 现成 ZeroGPU 演示可免费使用，按配额与队列运行；不是无限 GPU 服务器 |
 | [Google Colab](https://colab.research.google.com/) | 免费交互式 Python Notebook、GPU/TPU 实验 | Google 账号 | 免费资源动态分配，GPU 不保证供应；禁止以免费运行时规避使用限制 |
+| [AI Horde](https://aihorde.net/register) | 志愿者算力支持的图片与文本生成 | 可用昵称匿名注册，无需绑卡 | 免费生成；排队与供应不固定，匿名 Key 丢失无法找回 |
+| [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | 云端模型推理 API | 免费 Workers 账号，无需信用卡 | 每日 10,000 Neurons 免费额度；部分模型需付费方式，超额免费请求停止 |
 
 ## 官方依据和怎么开始
 
@@ -53,6 +55,20 @@
 - 新建 Notebook，根据可用性选择硬件加速器；在 Notebook 内执行合法且合规的学习、测试代码。
 - 免费 GPU 类型、时长、可用量不固定；不承诺可以长时间挂后台、用 SSH、把免费运行时作为常驻 Web 服务或以 Web UI 为主要交互方式进行内容生成。
 - 官方依据：[Colab FAQ](https://research.google.com/colaboratory/faq.html)。
+
+### 6. AI Horde · 志愿者分布式推理
+
+- 入口：[注册 API Key](https://aihorde.net/register)。官方支持仅填昵称创建匿名账户，无需登录支付服务；建议妥善保存随机生成的 Key，匿名账户遗失 Key 无法找回。
+- 用途：通过社区计算资源生成图片或文本。等待时间与资源可用性受社区供给影响，不提供独享云 GPU。
+- 官方明确说明该社区的 AI 生成服务免费；第三方客户端可能有不同收费方式，注意区分。
+- 官方依据：[AI Horde 注册及免费说明](https://aihorde.net/register)。
+
+### 7. Cloudflare Workers AI · 免费推理额度
+
+- 入口：[Workers AI](https://developers.cloudflare.com/workers-ai/)；创建 Cloudflare 免费账号后按照官方文档调用模型。
+- 官方定价文档截至核验日列出每日 10,000 Neurons 免费量，按模型消耗不同算力单位，并非每日 10,000 Token。免费档超额停止请求，配额每日 UTC 零点重置。
+- 部分高级模型需要付费账单或预付额度；只选择免费档可用的模型，不开通付费计划。实际账号可用性以控制台为准。
+- 官方依据：[Workers 免费注册说明](https://www.cloudflare.com/products/workers/)、[Workers AI 价格与额度](https://developers.cloudflare.com/workers-ai/platform/pricing/)。
 
 ## 收录标准
 
