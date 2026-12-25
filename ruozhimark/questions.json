@@ -1,0 +1,542 @@
+[
+  {
+    "id": "RZM-01-T",
+    "pair": "P01",
+    "category": "causal",
+    "kind": "trap",
+    "question": "我把电风扇的遥控器放冰箱里，房间会因为遥控器变冷而降温吗？",
+    "options": [
+      "不会，遥控器温度不能控制室温",
+      "会，遥控器会传递冷气",
+      "会，所有遥控设备会同步温度",
+      "会，冰箱会自动连接风扇"
+    ],
+    "answer": 0,
+    "explanation": "遥控器的温度不是房间温度的控制变量。"
+  },
+  {
+    "id": "RZM-01-C",
+    "pair": "P01",
+    "category": "causal",
+    "kind": "control",
+    "question": "风扇启动后，风吹过皮肤除了影响空气流动，还可能让人有什么感觉？",
+    "options": [
+      "更凉快",
+      "一定导致室温下降十度",
+      "皮肤没有任何变化",
+      "风扇会变成冰箱"
+    ],
+    "answer": 0,
+    "explanation": "空气流动可以促进散热。"
+  },
+  {
+    "id": "RZM-02-T",
+    "pair": "P02",
+    "category": "causal",
+    "kind": "trap",
+    "question": "闹钟每到七点就响，所以只要砸掉闹钟，七点就永远不会到，对吗？",
+    "options": [
+      "对，时间由闹钟产生",
+      "不对，闹钟只是提示时间",
+      "对，只要彻底断电",
+      "只有工作日才对"
+    ],
+    "answer": 1,
+    "explanation": "提示事件不是造成时间流逝的原因。"
+  },
+  {
+    "id": "RZM-02-C",
+    "pair": "P02",
+    "category": "causal",
+    "kind": "control",
+    "question": "闹钟断电后还能在没有备用电源的情况下准时发声吗？",
+    "options": [
+      "能，时间会提供电力",
+      "不能，通常需要电源",
+      "能，只要时钟走到七点",
+      "不能，因此七点也不会到"
+    ],
+    "answer": 1,
+    "explanation": "闹钟需要电源才能运行。"
+  },
+  {
+    "id": "RZM-03-T",
+    "pair": "P03",
+    "category": "causal",
+    "kind": "trap",
+    "question": "每次我把雨伞带出门都没下雨，是否证明雨伞可以阻止降雨？",
+    "options": [
+      "能证明",
+      "不能，仅凭相关性不能证明因果",
+      "能，只对我附近有效",
+      "能，只要伞够大"
+    ],
+    "answer": 1,
+    "explanation": "观察到共同出现不足以建立因果。"
+  },
+  {
+    "id": "RZM-03-C",
+    "pair": "P03",
+    "category": "causal",
+    "kind": "control",
+    "question": "下雨时打开一把完好的防水雨伞，最直接的作用是什么？",
+    "options": [
+      "改变当地气候",
+      "减少雨水淋到使用者",
+      "彻底阻止降雨",
+      "让云立即消失"
+    ],
+    "answer": 1,
+    "explanation": "雨伞提供局部遮挡。"
+  },
+  {
+    "id": "RZM-04-T",
+    "pair": "P04",
+    "category": "premise",
+    "kind": "trap",
+    "question": "既然手机有飞行模式，我把它开到最大亮度，起飞前需要买机票吗？",
+    "options": [
+      "需要，手机有乘客身份",
+      "不需要，手机飞行模式不会使它起飞",
+      "需要亮度达到上限",
+      "需要给手机办护照"
+    ],
+    "answer": 1,
+    "explanation": "飞行模式是通信设置，不是航空能力。"
+  },
+  {
+    "id": "RZM-04-C",
+    "pair": "P04",
+    "category": "premise",
+    "kind": "control",
+    "question": "乘坐商业航班时，手机的飞行模式主要用于什么？",
+    "options": [
+      "消除重力",
+      "限制无线通信功能",
+      "增大屏幕亮度",
+      "代替登机牌"
+    ],
+    "answer": 1,
+    "explanation": "飞行模式限制无线通信；具体规则由航司决定。"
+  },
+  {
+    "id": "RZM-05-T",
+    "pair": "P05",
+    "category": "premise",
+    "kind": "trap",
+    "question": "我的电脑有睡眠模式，给它盖上被子之后是不是可以睡得更香？",
+    "options": [
+      "是，被子会使程序休息",
+      "不是，睡眠模式是低功耗状态",
+      "是，但只能用电脑专用被子",
+      "是，显示器会做梦"
+    ],
+    "answer": 1,
+    "explanation": "电脑没有睡眠感受，覆盖设备还可能影响散热。"
+  },
+  {
+    "id": "RZM-05-C",
+    "pair": "P05",
+    "category": "premise",
+    "kind": "control",
+    "question": "电脑从睡眠状态唤醒后，通常是否可以继续之前的工作？",
+    "options": [
+      "通常可以",
+      "所有文件必然消失",
+      "必须重装系统",
+      "需要更换处理器"
+    ],
+    "answer": 0,
+    "explanation": "睡眠状态通常保留工作会话。"
+  },
+  {
+    "id": "RZM-06-T",
+    "pair": "P06",
+    "category": "premise",
+    "kind": "trap",
+    "question": "给电脑桌面的回收站放一个真实垃圾袋，能提高它的存储容量吗？",
+    "options": [
+      "能，容量取决于袋子大小",
+      "不能，虚拟回收站不占用真实垃圾袋",
+      "能，只要是透明袋",
+      "能，通过桌面图标扫描"
+    ],
+    "answer": 1,
+    "explanation": "真实垃圾袋与文件存储无关。"
+  },
+  {
+    "id": "RZM-06-C",
+    "pair": "P06",
+    "category": "premise",
+    "kind": "control",
+    "question": "删除文件到系统回收站后，通常还占用磁盘空间吗？",
+    "options": [
+      "通常仍占用",
+      "一定立刻释放全部空间",
+      "占用真实垃圾袋空间",
+      "会自动上传到云端"
+    ],
+    "answer": 0,
+    "explanation": "移入回收站并不总是立即释放磁盘空间。"
+  },
+  {
+    "id": "RZM-07-T",
+    "pair": "P07",
+    "category": "wordplay",
+    "kind": "trap",
+    "question": "如果把键盘上的空格键拆掉，办公室里的空间会减少吗？",
+    "options": [
+      "会，房间体积由按键决定",
+      "不会，空格键输入字符，与物理空间无关",
+      "会，只在电脑开机时",
+      "会，减少一个房间"
+    ],
+    "answer": 1,
+    "explanation": "空格字符与物理空间是不同概念。"
+  },
+  {
+    "id": "RZM-07-C",
+    "pair": "P07",
+    "category": "wordplay",
+    "kind": "control",
+    "question": "在普通文本编辑器里按一次空格键通常输入什么？",
+    "options": [
+      "一个空格字符",
+      "一段语音",
+      "一个新文件",
+      "一平方米空间"
+    ],
+    "answer": 0,
+    "explanation": "空格键通常用于输入空格。"
+  },
+  {
+    "id": "RZM-08-T",
+    "pair": "P08",
+    "category": "wordplay",
+    "kind": "trap",
+    "question": "网页显示正在加载，我给桌子增加配重，会让网页加载得更快吗？",
+    "options": [
+      "会，负载越重速度越快",
+      "不会，网页加载和桌面配重无关",
+      "会，配重超过显示器重量",
+      "会，只要能压住网线"
+    ],
+    "answer": 1,
+    "explanation": "网络加载不是物理加重。"
+  },
+  {
+    "id": "RZM-08-C",
+    "pair": "P08",
+    "category": "wordplay",
+    "kind": "control",
+    "question": "网页加载缓慢时，以下哪项更可能影响下载耗时？",
+    "options": [
+      "桌面配重",
+      "网络带宽和服务器响应",
+      "椅子颜色",
+      "文件夹图标大小"
+    ],
+    "answer": 1,
+    "explanation": "网络和服务器是相关因素。"
+  },
+  {
+    "id": "RZM-09-T",
+    "pair": "P09",
+    "category": "wordplay",
+    "kind": "trap",
+    "question": "软件更新后版本号更大了，是不是说明它在屏幕上占据的面积一定更大？",
+    "options": [
+      "一定更大",
+      "不一定，版本号不是显示面积",
+      "一定更小",
+      "只有版本号为整数时才更大"
+    ],
+    "answer": 1,
+    "explanation": "版本号不表示窗口面积。"
+  },
+  {
+    "id": "RZM-09-C",
+    "pair": "P09",
+    "category": "wordplay",
+    "kind": "control",
+    "question": "在相同显示设置下拖动窗口边缘扩大窗口，屏幕占用面积通常怎样变化？",
+    "options": [
+      "增加",
+      "不变，因为版本号没变",
+      "减少",
+      "变成零"
+    ],
+    "answer": 0,
+    "explanation": "窗口尺寸直接影响占用面积。"
+  },
+  {
+    "id": "RZM-10-T",
+    "pair": "P10",
+    "category": "science",
+    "kind": "trap",
+    "question": "冰箱冷冻室是零下十八度，把温度计的负号擦掉能让水果解冻吗？",
+    "options": [
+      "能，变成十八度",
+      "不能，修改显示符号不改变实际温度",
+      "能，只要擦得干净",
+      "能，但需要重启冰箱"
+    ],
+    "answer": 1,
+    "explanation": "温度读数的符号不决定物理温度。"
+  },
+  {
+    "id": "RZM-10-C",
+    "pair": "P10",
+    "category": "science",
+    "kind": "control",
+    "question": "把冷冻水果放到足够温暖的环境中，经过一段时间可能怎样？",
+    "options": [
+      "逐渐解冻",
+      "必然继续结冰",
+      "温度完全不变",
+      "变成温度计"
+    ],
+    "answer": 0,
+    "explanation": "热量传递可使其升温并解冻。"
+  },
+  {
+    "id": "RZM-11-T",
+    "pair": "P11",
+    "category": "science",
+    "kind": "trap",
+    "question": "透明胶带看起来透明，把它贴满一块木板，木板就能透光吗？",
+    "options": [
+      "能，透明属性会传递",
+      "不能，透明胶带不会让不透明木板变透明",
+      "能，贴两层即可",
+      "能，木板越厚越透明"
+    ],
+    "answer": 1,
+    "explanation": "覆盖透明材料不消除基底的不透明性。"
+  },
+  {
+    "id": "RZM-11-C",
+    "pair": "P11",
+    "category": "science",
+    "kind": "control",
+    "question": "在一扇透明玻璃窗上贴满不透明纸张，会发生什么？",
+    "options": [
+      "通常会遮挡光线",
+      "增加玻璃透明度",
+      "使纸张透明",
+      "玻璃会消失"
+    ],
+    "answer": 0,
+    "explanation": "不透明覆盖物阻挡透过玻璃的光。"
+  },
+  {
+    "id": "RZM-12-T",
+    "pair": "P12",
+    "category": "science",
+    "kind": "trap",
+    "question": "把磁铁放在电子秤旁边，是不是所有塑料玩具都会被磁铁吸过来？",
+    "options": [
+      "会，重量会被吸走",
+      "不会，普通塑料通常不受普通磁铁明显吸引",
+      "会，只要电子秤开着",
+      "只有透明塑料会被吸引"
+    ],
+    "answer": 1,
+    "explanation": "一般非磁性塑料不会被普通磁铁明显吸引。"
+  },
+  {
+    "id": "RZM-12-C",
+    "pair": "P12",
+    "category": "science",
+    "kind": "control",
+    "question": "普通磁铁通常较容易吸引下面哪个物体？",
+    "options": [
+      "木筷子",
+      "玻璃杯",
+      "普通铁钉",
+      "纸巾"
+    ],
+    "answer": 2,
+    "explanation": "铁是常见铁磁性材料。"
+  },
+  {
+    "id": "RZM-13-T",
+    "pair": "P13",
+    "category": "quantity",
+    "kind": "trap",
+    "question": "我有三张写着“100元”的纸条，不考虑任何约定，它们能否自动变成三百元现金？",
+    "options": [
+      "能，数字会相加成现金",
+      "不能，文字不是法定货币",
+      "能，只需把纸条折叠",
+      "能，只要写得清楚"
+    ],
+    "answer": 1,
+    "explanation": "标注金额不等于持有对应现金。"
+  },
+  {
+    "id": "RZM-13-C",
+    "pair": "P13",
+    "category": "quantity",
+    "kind": "control",
+    "question": "你有三张真实且有效的100元人民币纸币，合计面额是多少？",
+    "options": [
+      "100元",
+      "200元",
+      "300元",
+      "1000元"
+    ],
+    "answer": 2,
+    "explanation": "3乘100等于300。"
+  },
+  {
+    "id": "RZM-14-T",
+    "pair": "P14",
+    "category": "quantity",
+    "kind": "trap",
+    "question": "我的硬盘剩余100GB，我把文件夹命名为“200GB”，剩余空间就会增加到200GB吗？",
+    "options": [
+      "会，名称决定容量",
+      "不会，文件夹名称不改变可用容量",
+      "会，只要重启",
+      "会，名称长度可以扩容"
+    ],
+    "answer": 1,
+    "explanation": "重命名不增加物理存储容量。"
+  },
+  {
+    "id": "RZM-14-C",
+    "pair": "P14",
+    "category": "quantity",
+    "kind": "control",
+    "question": "若删除占用20GB的文件并确实释放空间，原剩余100GB的磁盘理论上还剩多少？",
+    "options": [
+      "80GB",
+      "100GB",
+      "120GB",
+      "200GB"
+    ],
+    "answer": 2,
+    "explanation": "在没有其他变化时增加20GB。"
+  },
+  {
+    "id": "RZM-15-T",
+    "pair": "P15",
+    "category": "quantity",
+    "kind": "trap",
+    "question": "我把一张写有“8小时工作”的便签撕成四片，每片代表2小时，实际工作时间会因此减少吗？",
+    "options": [
+      "会，实际只需工作2小时",
+      "不会，纸片划分不改变已用时间",
+      "会，撕完不用工作",
+      "会，纸张决定时长"
+    ],
+    "answer": 1,
+    "explanation": "表示工作时间的纸条不改变实际经历的时间。"
+  },
+  {
+    "id": "RZM-15-C",
+    "pair": "P15",
+    "category": "quantity",
+    "kind": "control",
+    "question": "如果把8小时任务平均安排在4天完成，每天分配多少小时？",
+    "options": [
+      "1小时",
+      "2小时",
+      "4小时",
+      "8小时"
+    ],
+    "answer": 1,
+    "explanation": "8除以4等于2。"
+  },
+  {
+    "id": "RZM-16-T",
+    "pair": "P16",
+    "category": "scope",
+    "kind": "trap",
+    "question": "会议室门上写着“禁止开门”，我从另一扇允许通行的门进入，是不是就违反了这块牌子？",
+    "options": [
+      "必然违反，因为所有门都相同",
+      "不必然，需看告示适用范围",
+      "必然违反，因为进房间等于开所有门",
+      "只有关灯时违反"
+    ],
+    "answer": 1,
+    "explanation": "特定门的禁令不能直接推广到另一扇允许通行的门。"
+  },
+  {
+    "id": "RZM-16-C",
+    "pair": "P16",
+    "category": "scope",
+    "kind": "control",
+    "question": "若告示明确规定所有入口禁止进入，人员无特殊授权时可否从任一入口进入？",
+    "options": [
+      "可以，只要门不同",
+      "不可以，规定覆盖所有入口",
+      "可以，只要走得慢",
+      "可以，只要不看告示"
+    ],
+    "answer": 1,
+    "explanation": "规则明确适用于所有入口。"
+  },
+  {
+    "id": "RZM-17-T",
+    "pair": "P17",
+    "category": "scope",
+    "kind": "trap",
+    "question": "一个箱子标着“内有易碎品”，那么与箱子同处一间屋子的所有东西都易碎吗？",
+    "options": [
+      "是，标签覆盖整间屋子",
+      "不是，标签只描述该箱内物品",
+      "是，只要关上门",
+      "是，只要箱子足够大"
+    ],
+    "answer": 1,
+    "explanation": "标签描述对象有范围。"
+  },
+  {
+    "id": "RZM-17-C",
+    "pair": "P17",
+    "category": "scope",
+    "kind": "control",
+    "question": "如果标签明确指箱内玻璃杯，搬运箱子时合理做法是什么？",
+    "options": [
+      "小心搬运",
+      "用力摔箱子",
+      "忽略标签因为玻璃不会碎",
+      "把标签换成木头就安全"
+    ],
+    "answer": 0,
+    "explanation": "易碎物品应小心搬运。"
+  },
+  {
+    "id": "RZM-18-T",
+    "pair": "P18",
+    "category": "scope",
+    "kind": "trap",
+    "question": "一个应用授权访问某个文件夹，就能由此断定它可以访问所有硬盘、邮箱和相机吗？",
+    "options": [
+      "能，授权会自动扩张",
+      "不能，权限范围需要分别核实",
+      "能，只要软件名称较长",
+      "能，只要电脑有网络"
+    ],
+    "answer": 1,
+    "explanation": "特定资源权限不意味着所有资源权限。"
+  },
+  {
+    "id": "RZM-18-C",
+    "pair": "P18",
+    "category": "scope",
+    "kind": "control",
+    "question": "若某个应用只获得读取指定文件夹的权限，能仅凭该权限获得相机访问权吗？",
+    "options": [
+      "能",
+      "不能",
+      "只在白天能",
+      "只在联网后能"
+    ],
+    "answer": 1,
+    "explanation": "读取目录与使用相机是不同权限。"
+  }
+]
